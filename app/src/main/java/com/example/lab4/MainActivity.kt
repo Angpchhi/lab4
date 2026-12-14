@@ -63,37 +63,41 @@ fun Variant9Screen(modifier: Modifier = Modifier) {
 
         Button(
             onClick = {
-                val n = inputN.toIntOrNull() ?: 0
-                var fact = java.math.BigInteger.ONE
-                for (i in 2..n) {
-                    fact = fact.multiply(java.math.BigInteger.valueOf(i.toLong()))
-                }
-
-                var low = java.math.BigInteger.ONE
-                var high = fact
-                var foundK: java.math.BigInteger? = null
-
-                while (low <= high) {
-                    val mid = low.add(high).divide(java.math.BigInteger.valueOf(2))
-                    val product = mid
-                        .multiply(mid.add(java.math.BigInteger.ONE))
-                        .multiply(mid.add(java.math.BigInteger.valueOf(2)))
-
-                    if (product == fact) {
-                        foundK = mid
-                        break
-                    } else if (product < fact) {
-                        low = mid.add(java.math.BigInteger.ONE)
-                    } else {
-                        high = mid.subtract(java.math.BigInteger.ONE)
-                    }
-                }
-
-                resultText = if (foundK != null) {
-                    val k = foundK
-                    "Можно: $k * ${k + java.math.BigInteger.ONE} * ${k + java.math.BigInteger.valueOf(2)}"
+                val n = inputN.toIntOrNull()
+                if (n == null || n <= 0) {
+                    resultText = "Ошибка: введите натуральное число больше 0"
                 } else {
-                    "Нельзя"
+                    var fact = java.math.BigInteger.ONE
+                    for (i in 2..n) {
+                        fact = fact.multiply(java.math.BigInteger.valueOf(i.toLong()))
+                    }
+
+                    var low = java.math.BigInteger.ONE
+                    var high = fact
+                    var foundK: java.math.BigInteger? = null
+
+                    while (low <= high) {
+                        val mid = low.add(high).divide(java.math.BigInteger.valueOf(2))
+                        val product = mid
+                            .multiply(mid.add(java.math.BigInteger.ONE))
+                            .multiply(mid.add(java.math.BigInteger.valueOf(2)))
+
+                        if (product == fact) {
+                            foundK = mid
+                            break
+                        } else if (product < fact) {
+                            low = mid.add(java.math.BigInteger.ONE)
+                        } else {
+                            high = mid.subtract(java.math.BigInteger.ONE)
+                        }
+                    }
+
+                    resultText = if (foundK != null) {
+                        val k = foundK
+                        "Можно: $k * ${k + java.math.BigInteger.ONE} * ${k + java.math.BigInteger.valueOf(2)}"
+                    } else {
+                        "Нельзя"
+                    }
                 }
             },
             modifier = Modifier.fillMaxWidth()
