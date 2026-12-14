@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.lab4.ui.theme.Lab4Theme
@@ -52,7 +53,10 @@ fun Variant9Screen(modifier: Modifier = Modifier) {
     ) {
         TextField(
             value = inputN,
-            onValueChange = { inputN = it },
+            onValueChange = {
+                inputN = it
+                resultText = "" // сбрасываем старый результат при изменении ввода
+            },
             label = { Text("Введите натуральное число n") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -67,11 +71,13 @@ fun Variant9Screen(modifier: Modifier = Modifier) {
                 if (n == null || n <= 0) {
                     resultText = "Ошибка: введите натуральное число больше 0"
                 } else {
+                    // Считаем факториал n! циклом for
                     var fact = java.math.BigInteger.ONE
                     for (i in 2..n) {
                         fact = fact.multiply(java.math.BigInteger.valueOf(i.toLong()))
                     }
 
+                    // Ищем три последовательных числа циклом while
                     var low = java.math.BigInteger.ONE
                     var high = fact
                     var foundK: java.math.BigInteger? = null
@@ -84,7 +90,7 @@ fun Variant9Screen(modifier: Modifier = Modifier) {
 
                         if (product == fact) {
                             foundK = mid
-                            break
+                            break // нашли — прерываем цикл
                         } else if (product < fact) {
                             low = mid.add(java.math.BigInteger.ONE)
                         } else {
@@ -92,11 +98,12 @@ fun Variant9Screen(modifier: Modifier = Modifier) {
                         }
                     }
 
+                    // Выводим факториал и результат проверки
                     resultText = if (foundK != null) {
                         val k = foundK
-                        "Можно: $k * ${k + java.math.BigInteger.ONE} * ${k + java.math.BigInteger.valueOf(2)}"
+                        "$n! = $fact\nМожно: $k * ${k + java.math.BigInteger.ONE} * ${k + java.math.BigInteger.valueOf(2)}"
                     } else {
-                        "Нельзя"
+                        "n! = $fact\nНельзя"
                     }
                 }
             },
@@ -108,5 +115,13 @@ fun Variant9Screen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(text = resultText, fontSize = 20.sp)
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun Variant9Preview() {
+    Lab4Theme {
+        Variant9Screen()
     }
 }
